@@ -1,0 +1,1063 @@
+<!DOCTYPE html>
+<html lang="km">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no">
+<title>DPT Bank</title>
+<link href="https://fonts.googleapis.com/css2?family=Noto+Sans+Khmer:wght@300;400;500;600;700;900&display=swap" rel="stylesheet">
+<style>
+*{margin:0;padding:0;box-sizing:border-box;-webkit-tap-highlight-color:transparent;}
+:root{
+  --gold:#C9A84C;--gl:#E8C96A;--gd:#7A5C10;
+  --navy:#0B1D3A;--nb:#14305A;--nl:#1E4A8C;
+  --bg:#F2F4F8;--card:#fff;
+  --g1:#F7F8FA;--g2:#E8ECF1;--g4:#9EA8BA;--g6:#5A6478;
+  --green:#00C896;--red:#FF4D6A;
+}
+html,body{font-family:'Noto Sans Khmer',sans-serif;background:var(--bg);height:100%;overflow:hidden;}
+#app{width:100%;max-width:430px;height:100dvh;margin:0 auto;position:relative;overflow:hidden;background:var(--bg);}
+
+.sc{position:absolute;inset:0;opacity:0;pointer-events:none;transition:opacity .3s,transform .3s;transform:translateX(22px);overflow-y:auto;overflow-x:hidden;-webkit-overflow-scrolling:touch;}
+.sc.on{opacity:1;pointer-events:all;transform:translateX(0);}
+
+#toast{position:fixed;top:16px;left:50%;transform:translateX(-50%) translateY(-4px);background:rgba(11,29,58,.94);color:#fff;padding:11px 22px;border-radius:50px;font-size:13px;font-weight:500;z-index:9999;white-space:nowrap;opacity:0;transition:all .25s;pointer-events:none;max-width:92vw;backdrop-filter:blur(16px);}
+#toast.show{opacity:1;transform:translateX(-50%) translateY(0);}
+
+/* ── SPLASH ── */
+#splash{background:linear-gradient(160deg,#0B1D3A 0%,#14305A 50%,#1E4A8C 100%);display:flex;flex-direction:column;align-items:center;justify-content:center;gap:10px;}
+.sp-ico{width:90px;height:90px;background:linear-gradient(135deg,var(--gold),var(--gl));border-radius:26px;display:flex;align-items:center;justify-content:center;font-size:30px;font-weight:900;color:var(--navy);box-shadow:0 20px 60px rgba(201,168,76,.45);}
+.sp-n{font-size:26px;font-weight:800;color:#fff;letter-spacing:4px;}
+.sp-s{font-size:11px;color:var(--gl);letter-spacing:3px;text-transform:uppercase;opacity:.7;}
+.sp-bar{width:44px;height:3px;background:rgba(255,255,255,.1);border-radius:2px;margin-top:46px;overflow:hidden;}
+.sp-bar-in{height:100%;background:var(--gold);animation:lb 1.9s ease forwards;}
+@keyframes lb{from{width:0}to{width:100%}}
+
+/* ── WELCOME ── */
+#welcome{background:linear-gradient(160deg,#0B1D3A 0%,#14305A 55%,#1E4A8C 100%);display:flex;flex-direction:column;padding:0;}
+.wl-scroll{flex:1;display:flex;flex-direction:column;align-items:center;padding:52px 24px 36px;min-height:100%;}
+.wl-ico{width:70px;height:70px;background:linear-gradient(135deg,var(--gold),var(--gl));border-radius:20px;display:flex;align-items:center;justify-content:center;font-size:24px;font-weight:900;color:var(--navy);box-shadow:0 12px 36px rgba(201,168,76,.38);margin-bottom:14px;}
+.wl-title{font-size:22px;font-weight:800;color:#fff;text-align:center;margin-bottom:5px;}
+.wl-sub{font-size:13px;color:rgba(255,255,255,.36);text-align:center;line-height:1.7;margin-bottom:28px;}
+
+/* DEMO CARD */
+.demo-card{background:rgba(255,255,255,.07);border:1px solid rgba(255,255,255,.13);border-radius:18px;padding:16px 18px;width:100%;margin-bottom:22px;}
+.demo-lbl{font-size:10px;color:rgba(255,255,255,.35);letter-spacing:1.5px;text-transform:uppercase;margin-bottom:10px;}
+.demo-av-row{display:flex;align-items:center;gap:12px;margin-bottom:10px;}
+.demo-av{width:44px;height:44px;background:linear-gradient(135deg,var(--gold),var(--gl));border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:16px;font-weight:800;color:var(--navy);}
+.demo-info{display:flex;flex-direction:column;gap:2px;}
+.demo-name{font-size:15px;font-weight:700;color:#fff;}
+.demo-bal{font-size:12px;color:var(--gl);font-weight:600;}
+.btn-demo{width:100%;padding:13px;background:linear-gradient(135deg,var(--gold),var(--gl));border:none;border-radius:12px;font-size:14px;font-weight:700;color:var(--navy);cursor:pointer;font-family:inherit;transition:transform .15s;}
+.btn-demo:active{transform:scale(.97);}
+
+.wl-feats{background:rgba(255,255,255,.05);border:1px solid rgba(255,255,255,.08);border-radius:16px;padding:14px 16px;width:100%;margin-bottom:20px;}
+.wl-f{display:flex;align-items:center;gap:11px;margin-bottom:10px;}.wl-f:last-child{margin-bottom:0;}
+.wl-fi{width:32px;height:32px;background:rgba(201,168,76,.14);border-radius:9px;display:flex;align-items:center;justify-content:center;font-size:14px;flex-shrink:0;}
+.wl-ft{font-size:12px;color:rgba(255,255,255,.5);line-height:1.4;}
+.btn-gold{width:100%;padding:15px;background:linear-gradient(135deg,var(--gold),var(--gl));border:none;border-radius:13px;font-size:15px;font-weight:700;color:var(--navy);cursor:pointer;font-family:inherit;box-shadow:0 8px 26px rgba(201,168,76,.35);margin-bottom:9px;transition:transform .15s;}
+.btn-gold:active{transform:scale(.97);}
+.btn-out{width:100%;padding:13px;background:rgba(255,255,255,.07);border:1.5px solid rgba(255,255,255,.14);border-radius:13px;font-size:14px;font-weight:600;color:rgba(255,255,255,.75);cursor:pointer;font-family:inherit;margin-bottom:9px;transition:transform .15s;}
+.btn-out:active{transform:scale(.97);}
+
+/* ── AUTH ── */
+#login,#register{background:linear-gradient(180deg,#0B1D3A 0%,#0E2448 65%,#0B1D3A 100%);}
+.aw{min-height:100%;display:flex;flex-direction:column;padding:0 22px 44px;}
+.ah{padding:40px 0 20px;}
+.alr{display:flex;align-items:center;gap:10px;margin-bottom:20px;}
+.al{width:34px;height:34px;background:linear-gradient(135deg,var(--gold),var(--gl));border-radius:10px;display:flex;align-items:center;justify-content:center;font-size:13px;font-weight:900;color:var(--navy);}
+.ab{font-size:15px;font-weight:700;color:#fff;letter-spacing:1px;}
+.at{font-size:24px;font-weight:700;color:#fff;margin-bottom:4px;}
+.as{font-size:13px;color:rgba(255,255,255,.3);line-height:1.5;}
+.af{display:flex;flex-direction:column;gap:10px;flex:1;}
+.ig{display:flex;flex-direction:column;gap:5px;}
+.il{font-size:10px;font-weight:700;color:rgba(255,255,255,.35);letter-spacing:.6px;text-transform:uppercase;}
+.iw{position:relative;}
+.ii{position:absolute;left:13px;top:50%;transform:translateY(-50%);font-size:14px;z-index:2;}
+.ie{position:absolute;right:13px;top:50%;transform:translateY(-50%);font-size:17px;z-index:2;cursor:pointer;padding:4px;line-height:1;background:none;border:none;}
+.inp{width:100%;background:rgba(255,255,255,.06);border:1.5px solid rgba(255,255,255,.09);border-radius:12px;padding:13px 42px 13px 42px;font-size:14px;color:#fff;font-family:inherit;outline:none;transition:all .2s;}
+.inp.ne{padding-right:13px;}
+.inp::placeholder{color:rgba(255,255,255,.18);}
+.inp:focus{border-color:var(--gold);background:rgba(201,168,76,.07);box-shadow:0 0 0 3px rgba(201,168,76,.1);}
+.bp{width:100%;padding:15px;background:linear-gradient(135deg,var(--gold),var(--gl));border:none;border-radius:12px;font-size:15px;font-weight:700;color:var(--navy);cursor:pointer;font-family:inherit;box-shadow:0 8px 24px rgba(201,168,76,.33);margin-top:4px;transition:transform .15s;}
+.bp:active{transform:scale(.97);}
+.sw{text-align:center;margin-top:10px;font-size:13px;color:rgba(255,255,255,.26);}
+.sw span{color:var(--gl);font-weight:600;cursor:pointer;}
+.divr{display:flex;align-items:center;gap:10px;margin:2px 0;}
+.divr-l{flex:1;height:1px;background:rgba(255,255,255,.06);}
+.divr-t{font-size:11px;color:rgba(255,255,255,.13);}
+.emsg{font-size:12px;padding:9px 12px;border-radius:10px;display:none;line-height:1.5;}
+.emsg.show{display:block;}
+.emsg.e{color:#FF7B8F;background:rgba(255,77,106,.1);border:1px solid rgba(255,77,106,.16);}
+.emsg.s{color:#00E0A8;background:rgba(0,200,150,.08);border:1px solid rgba(0,200,150,.16);text-align:center;}
+
+/* DOCUMENT UPLOAD SECTION */
+.doc-section{background:rgba(255,255,255,.05);border:1px solid rgba(255,255,255,.1);border-radius:14px;padding:14px;margin-top:2px;}
+.doc-title{font-size:11px;font-weight:700;color:rgba(255,255,255,.5);letter-spacing:.6px;text-transform:uppercase;margin-bottom:12px;}
+.doc-types{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin-bottom:12px;}
+.doc-type{background:rgba(255,255,255,.06);border:1.5px solid rgba(255,255,255,.1);border-radius:11px;padding:10px 6px;display:flex;flex-direction:column;align-items:center;gap:5px;cursor:pointer;transition:all .2s;}
+.doc-type.sel{background:rgba(201,168,76,.15);border-color:var(--gold);}
+.doc-type-ico{font-size:22px;}
+.doc-type-lbl{font-size:10px;color:rgba(255,255,255,.5);font-weight:600;text-align:center;line-height:1.3;}
+.doc-type.sel .doc-type-lbl{color:var(--gl);}
+.doc-upload{position:relative;cursor:pointer;}
+.doc-upload input[type=file]{position:absolute;inset:0;opacity:0;cursor:pointer;width:100%;height:100%;}
+.doc-upload-btn{background:rgba(255,255,255,.06);border:1.5px dashed rgba(255,255,255,.2);border-radius:11px;padding:16px;display:flex;flex-direction:column;align-items:center;gap:6px;transition:all .2s;}
+.doc-upload-btn.has-file{border-color:var(--gold);background:rgba(201,168,76,.1);}
+.doc-upload-ico{font-size:24px;}
+.doc-upload-txt{font-size:12px;color:rgba(255,255,255,.4);text-align:center;line-height:1.4;}
+.doc-upload-btn.has-file .doc-upload-txt{color:var(--gl);}
+.doc-preview{width:100%;height:80px;object-fit:cover;border-radius:8px;margin-top:8px;display:none;}
+.doc-preview.show{display:block;}
+
+/* ── PIN ── */
+#pin{background:linear-gradient(160deg,#0B1D3A 0%,#14305A 55%,#1E4A8C 100%);display:flex;flex-direction:column;align-items:center;justify-content:center;padding:0 22px 20px;}
+.pin-av{width:64px;height:64px;background:linear-gradient(135deg,var(--gold),var(--gl));border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:20px;font-weight:800;color:var(--navy);margin-bottom:12px;box-shadow:0 10px 28px rgba(201,168,76,.35);overflow:hidden;}
+.pin-av img{width:100%;height:100%;object-fit:cover;}
+.pin-hi{font-size:19px;font-weight:700;color:#fff;margin-bottom:4px;text-align:center;}
+.pin-sub{font-size:13px;color:rgba(255,255,255,.3);text-align:center;margin-bottom:26px;}
+.pin-dots{display:flex;gap:12px;margin-bottom:28px;transition:transform .08s;}
+.dot{width:14px;height:14px;border-radius:50%;border:2px solid rgba(255,255,255,.22);transition:all .18s;}
+.dot.f{background:var(--gold);border-color:var(--gold);transform:scale(1.1);}
+.pad{display:grid;grid-template-columns:repeat(3,1fr);gap:9px;width:100%;max-width:260px;}
+.pk{height:62px;background:rgba(255,255,255,.07);border:1px solid rgba(255,255,255,.09);border-radius:16px;display:flex;flex-direction:column;align-items:center;justify-content:center;cursor:pointer;color:#fff;transition:all .13s;user-select:none;}
+.pk .n{font-size:21px;font-weight:600;line-height:1;}
+.pk .a{font-size:8px;opacity:.3;letter-spacing:.5px;margin-top:1px;}
+.pk:active{background:rgba(201,168,76,.2);transform:scale(.93);}
+.pk.emp{background:none;border:none;cursor:default;}.pk.emp:active{transform:none;}
+.pin-e{font-size:13px;color:#FF7B8F;text-align:center;margin-top:8px;min-height:18px;}
+.pin-bk{font-size:13px;color:rgba(255,255,255,.22);cursor:pointer;margin-top:14px;text-decoration:underline;}
+@keyframes shk{0%{transform:translateX(0)}20%{transform:translateX(-7px)}40%{transform:translateX(7px)}60%{transform:translateX(-5px)}80%{transform:translateX(5px)}100%{transform:translateX(0)}}
+.shake{animation:shk .3s ease;}
+
+/* ── HOME ── */
+#home{background:var(--bg);padding-bottom:72px;}
+.hdr{background:linear-gradient(150deg,var(--navy) 0%,var(--nl) 100%);padding:46px 16px 0;position:relative;overflow:hidden;}
+.hdr::after{content:'';position:absolute;width:190px;height:190px;background:radial-gradient(circle,rgba(201,168,76,.12) 0%,transparent 70%);top:-55px;right:-35px;border-radius:50%;pointer-events:none;}
+.htop{display:flex;justify-content:space-between;align-items:center;margin-bottom:16px;}
+.hg-s{font-size:11px;color:rgba(255,255,255,.38);margin-bottom:2px;}
+.hg-n{font-size:17px;font-weight:700;color:#fff;}
+.hav{width:40px;height:40px;background:linear-gradient(135deg,var(--gold),var(--gl));border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:13px;font-weight:800;color:var(--navy);border:none;cursor:pointer;font-family:inherit;overflow:hidden;padding:0;}
+.hav img{width:100%;height:100%;object-fit:cover;border-radius:50%;}
+
+/* CARD */
+.bcard{background:linear-gradient(135deg,#162B50 0%,#0B1D3A 55%,#261550 100%);border-radius:20px;padding:18px 18px 16px;position:relative;overflow:hidden;box-shadow:0 14px 44px rgba(0,0,0,.33);border:1px solid rgba(255,255,255,.07);margin-bottom:14px;}
+.bc1{position:absolute;width:130px;height:130px;border:24px solid rgba(201,168,76,.07);border-radius:50%;top:-38px;right:-28px;}
+.bc2{position:absolute;width:90px;height:90px;border:18px solid rgba(201,168,76,.05);border-radius:50%;bottom:-38px;right:46px;}
+.ctop2{display:flex;justify-content:space-between;align-items:center;margin-bottom:14px;}
+.clog{font-size:14px;font-weight:900;color:var(--gl);letter-spacing:1px;}
+.chip2{width:26px;height:19px;background:linear-gradient(135deg,#E8C96A,#C9A84C);border-radius:4px;position:relative;}
+.chip2::before{content:'';position:absolute;top:50%;left:0;right:0;height:1px;background:rgba(0,0,0,.2);}
+.chip2::after{content:'';position:absolute;left:50%;top:0;bottom:0;width:1px;background:rgba(0,0,0,.2);}
+.cbl-row{display:flex;align-items:center;gap:8px;margin-bottom:2px;}
+.cbl-lbl{font-size:9px;color:rgba(255,255,255,.28);letter-spacing:1.5px;text-transform:uppercase;}
+.eye-b{background:none;border:none;cursor:pointer;color:rgba(255,255,255,.32);font-size:15px;line-height:1;padding:0;}
+.cbv{font-size:26px;font-weight:700;color:#fff;letter-spacing:-.5px;}
+.cb-cur{font-size:13px;font-weight:400;color:rgba(255,255,255,.38);margin-right:2px;}
+.cb-khr{font-size:11px;color:rgba(255,255,255,.32);margin-top:2px;}
+.cft{display:flex;justify-content:space-between;align-items:flex-end;margin-top:12px;}
+.cnum{font-size:10px;color:rgba(255,255,255,.22);letter-spacing:2px;}
+.chold{font-size:10px;color:rgba(255,255,255,.44);font-weight:600;letter-spacing:.8px;text-transform:uppercase;}
+.cex-l{font-size:9px;color:rgba(255,255,255,.17);letter-spacing:1px;margin-bottom:2px;text-align:right;}
+.cex{font-size:11px;color:rgba(255,255,255,.28);}
+
+/* SR */
+.sr{display:flex;gap:9px;padding:0 16px 14px;}
+.srb{flex:1;display:flex;align-items:center;justify-content:center;gap:6px;padding:12px;border-radius:13px;border:none;font-size:13px;font-weight:700;cursor:pointer;font-family:inherit;transition:transform .14s;}
+.srb:active{transform:scale(.96);}
+.srb.out{background:rgba(255,255,255,.1);color:#fff;}
+.srb.in{background:rgba(0,200,150,.16);color:#00D4A0;}
+
+/* QUICK */
+.qwrap{background:var(--card);border-radius:18px;margin:0 12px 12px;padding:16px 12px;box-shadow:0 2px 12px rgba(0,0,0,.06);}
+.qrow{display:grid;grid-template-columns:repeat(4,1fr);gap:6px;}
+.qb{display:flex;flex-direction:column;align-items:center;gap:5px;cursor:pointer;padding:3px 2px;}
+.qi{width:48px;height:48px;border-radius:15px;display:flex;align-items:center;justify-content:center;font-size:20px;transition:transform .13s;}
+.qi:active{transform:scale(.9);}
+.ql{font-size:10px;color:var(--g6);font-weight:500;text-align:center;}
+
+/* HISTORY */
+.hsec{padding:0 12px 6px;display:flex;justify-content:space-between;align-items:center;}
+.hsec-t{font-size:14px;font-weight:700;color:var(--navy);}
+.txwrap{padding:0 12px;display:flex;flex-direction:column;gap:7px;padding-bottom:14px;}
+.tx{background:var(--card);border-radius:14px;padding:12px 13px;display:flex;align-items:center;gap:11px;box-shadow:0 2px 9px rgba(0,0,0,.04);cursor:pointer;transition:transform .13s;}
+.tx:active{transform:scale(.98);}
+.txi{width:42px;height:42px;border-radius:13px;display:flex;align-items:center;justify-content:center;font-size:19px;flex-shrink:0;}
+.txin{flex:1;min-width:0;}
+.txn{font-size:13px;font-weight:600;color:var(--navy);white-space:nowrap;overflow:hidden;text-overflow:ellipsis;}
+.txd{font-size:11px;color:var(--g4);margin-top:2px;}
+.txa{font-size:14px;font-weight:700;white-space:nowrap;}
+.txa.cr{color:var(--green);}
+.txa.dr{color:var(--red);}
+.tx-empty{text-align:center;padding:32px 0;color:var(--g4);font-size:13px;line-height:1.8;}
+
+/* BOTTOM NAV */
+.bnav{position:fixed;bottom:0;left:50%;transform:translateX(-50%);width:100%;max-width:430px;height:62px;background:rgba(255,255,255,.98);backdrop-filter:blur(20px);border-top:1px solid rgba(0,0,0,.05);display:flex;align-items:center;z-index:300;}
+.nt{flex:1;display:flex;flex-direction:column;align-items:center;gap:3px;cursor:pointer;padding:7px 0;}
+.ni{font-size:21px;line-height:1;}
+.nl{font-size:10px;color:var(--g4);font-weight:500;}
+.nt.on .nl{color:var(--gd);font-weight:700;}
+.ndot{width:4px;height:4px;background:var(--gold);border-radius:50%;display:none;}
+.nt.on .ndot{display:block;}
+
+/* ── ACCOUNT ── */
+#acct{background:var(--bg);padding-bottom:80px;}
+.atop{background:linear-gradient(150deg,var(--navy) 0%,var(--nl) 100%);padding:48px 20px 26px;text-align:center;}
+.a-av{width:70px;height:70px;background:linear-gradient(135deg,var(--gold),var(--gl));border-radius:50%;margin:0 auto 10px;display:flex;align-items:center;justify-content:center;font-size:24px;font-weight:800;color:var(--navy);box-shadow:0 8px 26px rgba(201,168,76,.38);overflow:hidden;}
+.a-av img{width:100%;height:100%;object-fit:cover;}
+.a-nm{font-size:19px;font-weight:700;color:#fff;}
+.a-id{font-size:11px;color:rgba(255,255,255,.26);margin-top:3px;letter-spacing:.8px;}
+.a-bal{display:inline-flex;align-items:center;gap:5px;background:rgba(255,255,255,.07);border:1px solid rgba(255,255,255,.11);border-radius:50px;padding:5px 14px;margin-top:9px;font-size:12px;color:var(--gl);font-weight:600;}
+.mlist{padding:12px;display:flex;flex-direction:column;gap:8px;}
+.mr{background:var(--card);border-radius:14px;padding:13px 13px;display:flex;align-items:center;gap:11px;cursor:pointer;box-shadow:0 2px 9px rgba(0,0,0,.04);transition:transform .13s;}
+.mr:active{transform:scale(.98);}
+.mri{width:40px;height:40px;background:var(--g1);border-radius:11px;display:flex;align-items:center;justify-content:center;font-size:18px;flex-shrink:0;}
+.mrt{flex:1;}
+.mrtt{font-size:14px;font-weight:600;color:var(--navy);}
+.mrtd{font-size:11px;color:var(--g4);margin-top:2px;}
+.mra{color:var(--g4);font-size:16px;}
+.mr.dng .mrtt{color:var(--red);}
+.mr.dng .mri{background:rgba(255,77,106,.07);}
+
+/* NEW ACCOUNT BTN in account screen */
+.btn-new-acct{width:100%;padding:14px;background:linear-gradient(135deg,var(--gold),var(--gl));border:none;border-radius:13px;font-size:14px;font-weight:700;color:var(--navy);cursor:pointer;font-family:inherit;box-shadow:0 6px 20px rgba(201,168,76,.28);margin-bottom:8px;display:flex;align-items:center;justify-content:center;gap:8px;transition:transform .15s;}
+.btn-new-acct:active{transform:scale(.97);}
+.btn-back{width:100%;padding:13px;background:rgba(11,29,58,.07);color:var(--navy);border:none;border-radius:12px;font-size:13px;font-weight:600;font-family:inherit;cursor:pointer;}
+
+/* ── SCAN ── */
+#scan{background:#080808;display:flex;flex-direction:column;}
+.stk{padding:46px 16px 12px;display:flex;align-items:center;gap:11px;}
+.sbk{width:34px;height:34px;background:rgba(255,255,255,.1);border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:15px;cursor:pointer;color:#fff;border:none;font-family:inherit;}
+.stit{font-size:16px;font-weight:700;color:#fff;}
+.sview{flex:1;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:18px;background:#101010;}
+.qrf{width:200px;height:200px;position:relative;}
+.qc{position:absolute;width:24px;height:24px;border-style:solid;border-color:var(--gold);}
+.qc.tl{top:0;left:0;border-width:3px 0 0 3px;border-radius:4px 0 0 0}
+.qc.tr{top:0;right:0;border-width:3px 3px 0 0;border-radius:0 4px 0 0}
+.qc.bl{bottom:0;left:0;border-width:0 0 3px 3px;border-radius:0 0 0 4px}
+.qc.br{bottom:0;right:0;border-width:0 3px 3px 0;border-radius:0 0 4px 0}
+.laser{position:absolute;left:8px;right:8px;height:2px;background:linear-gradient(90deg,transparent,var(--gold),transparent);animation:ls 2s ease-in-out infinite;top:8px;}
+@keyframes ls{0%{top:8px;opacity:1}50%{top:calc(100% - 10px);opacity:.6}100%{top:8px;opacity:1}}
+.shint{font-size:12px;color:rgba(255,255,255,.27);}
+.sacts{display:flex;gap:11px;padding:16px;background:#080808;}
+.sact{flex:1;background:rgba(255,255,255,.06);border:1px solid rgba(255,255,255,.09);border-radius:13px;padding:13px 10px;display:flex;flex-direction:column;align-items:center;gap:6px;cursor:pointer;font-size:21px;}
+.sact span{font-size:11px;color:rgba(255,255,255,.36);font-weight:500;}
+
+/* ── OVERLAYS ── */
+.ov{position:fixed;inset:0;background:rgba(0,0,0,.52);backdrop-filter:blur(5px);z-index:700;display:flex;align-items:flex-end;justify-content:center;opacity:0;pointer-events:none;transition:opacity .25s;}
+.ov.on{opacity:1;pointer-events:all;}
+.sh{width:100%;max-width:430px;background:#fff;border-radius:22px 22px 0 0;padding:16px 18px 32px;transform:translateY(100%);transition:transform .32s cubic-bezier(.4,0,.2,1);}
+.ov.on .sh{transform:translateY(0);}
+.sh-hd{width:32px;height:4px;background:var(--g2);border-radius:2px;margin:0 auto 16px;}
+.sh-ti{font-size:17px;font-weight:700;color:var(--navy);margin-bottom:13px;}
+.si{width:100%;border:1.5px solid var(--g2);border-radius:11px;padding:12px 14px;font-size:14px;color:var(--navy);font-family:inherit;outline:none;transition:border-color .2s;margin-bottom:10px;}
+.si:focus{border-color:var(--gold);}
+.si-amt{width:100%;border:none;border-bottom:2px solid var(--g2);font-size:28px;font-weight:700;color:var(--navy);font-family:inherit;outline:none;padding:5px 0;margin-bottom:12px;background:none;text-align:center;transition:border-color .2s;}
+.si-amt:focus{border-color:var(--gold);}
+.si-amt::placeholder{color:var(--g2);font-weight:400;font-size:20px;}
+.bs{width:100%;padding:14px;border-radius:12px;border:none;font-size:14px;font-weight:700;font-family:inherit;cursor:pointer;transition:transform .14s;}
+.bs:active{transform:scale(.97);}
+.bs.gold{background:linear-gradient(135deg,var(--gold),var(--gl));color:var(--navy);box-shadow:0 6px 18px rgba(201,168,76,.28);}
+.bs.gray{background:var(--g1);color:var(--g6);margin-top:8px;}
+.smsg{font-size:12px;padding:9px 12px;border-radius:10px;display:none;margin-bottom:9px;}
+.smsg.show{display:block;}
+.smsg.e{color:#FF7B8F;background:rgba(255,77,106,.09);border:1px solid rgba(255,77,106,.14);}
+
+/* RECEIPT */
+.ov.rec .sh{background:#F8F9FC;}
+.rec-top{text-align:center;padding-bottom:16px;border-bottom:1.5px dashed var(--g2);margin-bottom:15px;}
+.rec-ico{font-size:42px;margin-bottom:8px;}
+.rec-title{font-size:17px;font-weight:700;color:var(--navy);margin-bottom:3px;}
+.rec-sub{font-size:12px;color:var(--g4);}
+.rec-amt{font-size:32px;font-weight:800;margin:12px 0 3px;letter-spacing:-.5px;}
+.rec-amt.cr{color:var(--green);}
+.rec-amt.dr{color:var(--red);}
+.rec-rows{display:flex;flex-direction:column;gap:11px;margin-bottom:16px;}
+.rec-row{display:flex;justify-content:space-between;align-items:center;}
+.rec-lbl{font-size:12px;color:var(--g4);}
+.rec-val{font-size:12px;font-weight:600;color:var(--navy);text-align:right;max-width:58%;}
+.rec-dash{text-align:center;font-size:11px;color:var(--g2);letter-spacing:4px;margin:13px 0;}
+.rec-logo{text-align:center;font-size:12px;color:var(--g4);}
+.rec-logo span{font-weight:700;color:var(--gd);}
+</style>
+</head>
+<body>
+<div id="app">
+<div id="toast"></div>
+
+<!-- SPLASH -->
+<div class="sc on" id="splash">
+  <div style="height:100%;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:10px;">
+    <div class="sp-ico">DPT</div>
+    <div class="sp-n">DPT BANK</div>
+    <div class="sp-s">Digital Payment Technology</div>
+    <div class="sp-bar"><div class="sp-bar-in"></div></div>
+  </div>
+</div>
+
+<!-- WELCOME -->
+<div class="sc" id="welcome">
+  <div class="wl-scroll">
+    <div class="wl-ico">DPT</div>
+    <div class="wl-title">ស្វាគមន៍មកកាន់ DPT Bank</div>
+    <div class="wl-sub">ធនាគារឌីជីថល ងាយស្រួល រហ័ស</div>
+
+    <!-- DEMO ACCOUNT CARD -->
+    <div class="demo-card">
+      <div class="demo-lbl">🎯 Demo Account — សាកល្បងភ្លាម</div>
+      <div class="demo-av-row">
+        <div class="demo-av" id="demoAv">វស</div>
+        <div class="demo-info">
+          <div class="demo-name" id="demoName">វុត្ថា ស្ថាបនា</div>
+          <div class="demo-bal">$92,982,828,282.00 | ៛91,929,282,829,298,282</div>
+        </div>
+      </div>
+      <button class="btn-demo" onclick="loginDemo()">▶ ចូល Demo គណនី</button>
+    </div>
+
+    <div class="wl-feats">
+      <div class="wl-f"><div class="wl-fi">💸</div><div class="wl-ft">ផ្ទេរ-ទទួលប្រាក់ភ្លាមៗ</div></div>
+      <div class="wl-f"><div class="wl-fi">📷</div><div class="wl-ft">ស្កែន QR ទូទាត់ងាយ</div></div>
+      <div class="wl-f"><div class="wl-fi">🔒</div><div class="wl-ft">PIN 6 ខ្ទង់ + ID ផ្ទៀងផ្ទាត់</div></div>
+      <div class="wl-f"><div class="wl-fi">🧾</div><div class="wl-ft">វិក្កយបត្រច្បាស់ ចូចមើលបាន</div></div>
+    </div>
+    <button class="btn-gold" onclick="G('register')">🆕 បង្កើតគណនី</button>
+    <button class="btn-out" onclick="G('login')">🔐 ចូលគណនី</button>
+  </div>
+</div>
+
+<!-- LOGIN -->
+<div class="sc" id="login">
+  <div class="aw">
+    <div class="ah">
+      <div class="alr"><div class="al">DPT</div><span class="ab">DPT BANK</span></div>
+      <div class="at">ចូលគណនី</div>
+      <div class="as">ចូលជាមួយព័ត៌មានរបស់អ្នក</div>
+    </div>
+    <div class="af">
+      <div class="ig"><div class="il">លេខទូរសព្ទ</div>
+        <div class="iw"><span class="ii">📱</span><input class="inp ne" type="tel" id="lp" placeholder="0xx xxx xxx"></div>
+      </div>
+      <div class="ig"><div class="il">ពាក្យសម្ងាត់</div>
+        <div class="iw"><span class="ii">🔑</span><input class="inp" type="password" id="lw" placeholder="••••••••"><button class="ie" onclick="eye('lw',this)">👁</button></div>
+      </div>
+      <div class="emsg e" id="le_err">❌ ព័ត៌មានមិនត្រឹមត្រូវ</div>
+      <button class="bp" onclick="doLogin()">ចូលគណនី</button>
+      <div class="divr"><div class="divr-l"></div><span class="divr-t">ឬ</span><div class="divr-l"></div></div>
+      <div class="sw">មិនទាន់មានគណនី? <span onclick="G('register')">បង្កើតគណនី</span></div>
+      <div class="sw" style="margin-top:6px"><span onclick="G('welcome')" style="color:rgba(255,255,255,.2);font-weight:400">← ត្រឡប់</span></div>
+    </div>
+  </div>
+</div>
+
+<!-- REGISTER -->
+<div class="sc" id="register">
+  <div class="aw">
+    <div class="ah">
+      <div class="alr"><div class="al">DPT</div><span class="ab">DPT BANK</span></div>
+      <div class="at">បង្កើតគណនី</div>
+      <div class="as">បំពេញព័ត៌មានដើម្បីចុះឈ្មោះ</div>
+    </div>
+    <div class="af">
+      <div class="ig"><div class="il">ឈ្មោះពេញ</div>
+        <div class="iw"><span class="ii">👤</span><input class="inp ne" type="text" id="rn" placeholder="ឈ្មោះ នាមត្រកូល"></div>
+      </div>
+      <div class="ig"><div class="il">លេខទូរសព្ទ</div>
+        <div class="iw"><span class="ii">📱</span><input class="inp ne" type="tel" id="rp" placeholder="0xx xxx xxx"></div>
+      </div>
+      <div class="ig"><div class="il">ពាក្យសម្ងាត់</div>
+        <div class="iw"><span class="ii">🔑</span><input class="inp" type="password" id="rw" placeholder="••••••••"><button class="ie" onclick="eye('rw',this)">👁</button></div>
+      </div>
+      <div class="ig"><div class="il">Gmail</div>
+        <div class="iw"><span class="ii">✉️</span><input class="inp ne" type="email" id="re" placeholder="example@gmail.com"></div>
+      </div>
+      <div class="ig"><div class="il">PIN 6 ខ្ទង់</div>
+        <div class="iw"><span class="ii">🔢</span><input class="inp" type="password" id="rpin" placeholder="••••••" maxlength="6" inputmode="numeric"><button class="ie" onclick="eye('rpin',this)">👁</button></div>
+      </div>
+
+      <!-- DOCUMENT UPLOAD -->
+      <div class="doc-section">
+        <div class="doc-title">📋 ឯកសារផ្ទៀងផ្ទាត់អត្តសញ្ញាណ</div>
+        <div class="doc-types">
+          <div class="doc-type sel" id="dt_id" onclick="selDoc('id')">
+            <div class="doc-type-ico">🪪</div>
+            <div class="doc-type-lbl">អត្តសញ្ញាណ<br>ប័ណ្ណ</div>
+          </div>
+          <div class="doc-type" id="dt_student" onclick="selDoc('student')">
+            <div class="doc-type-ico">🎓</div>
+            <div class="doc-type-lbl">កាតការ<br>សិស្ស</div>
+          </div>
+          <div class="doc-type" id="dt_license" onclick="selDoc('license')">
+            <div class="doc-type-ico">🚗</div>
+            <div class="doc-type-lbl">អាជ្ញា<br>បើកបរ</div>
+          </div>
+        </div>
+        <label class="doc-upload">
+          <input type="file" id="docFile" accept="image/*" onchange="previewDoc(this)">
+          <div class="doc-upload-btn" id="docUploadBtn">
+            <div class="doc-upload-ico">📤</div>
+            <div class="doc-upload-txt">ចុចដើម្បីបញ្ចូលរូបភាព<br><span style="font-size:10px;opacity:.6">JPG, PNG រហូតដល់ 5MB</span></div>
+          </div>
+        </label>
+        <img id="docPreview" class="doc-preview" src="" alt="preview">
+      </div>
+
+      <!-- PROFILE PHOTO UPLOAD -->
+      <div class="doc-section" style="margin-top:0;">
+        <div class="doc-title">🤳 រូបភាពប្រូហ្វាល</div>
+        <label class="doc-upload">
+          <input type="file" id="profileFile" accept="image/*" onchange="previewProfile(this)">
+          <div class="doc-upload-btn" id="profileUploadBtn">
+            <div class="doc-upload-ico">🙂</div>
+            <div class="doc-upload-txt">ចុចដើម្បីបញ្ចូលរូបភាពអ្នក</div>
+          </div>
+        </label>
+        <img id="profilePreview" class="doc-preview" src="" alt="profile preview">
+      </div>
+
+      <div class="emsg e" id="re_err"></div>
+      <div class="emsg s" id="re_ok">✅ ចុះឈ្មោះជោគជ័យ! សូមចូលគណនី</div>
+      <button class="bp" onclick="doRegister()">បង្កើតគណនី</button>
+      <div class="sw">មានគណនីហើយ? <span onclick="G('login')">ចូលគណនី</span></div>
+      <div class="sw" style="margin-top:6px"><span onclick="G('welcome')" style="color:rgba(255,255,255,.2);font-weight:400">← ត្រឡប់</span></div>
+    </div>
+  </div>
+</div>
+
+<!-- PIN -->
+<div class="sc" id="pin">
+  <div class="pin-av" id="pinAv"><span id="pinAvTxt">?</span></div>
+  <div class="pin-hi" id="pinHi">DPT Bank</div>
+  <div class="pin-sub">សូមបញ្ចូល PIN 6 ខ្ទង់</div>
+  <div class="pin-dots" id="pinDots">
+    <div class="dot" id="d0"></div><div class="dot" id="d1"></div>
+    <div class="dot" id="d2"></div><div class="dot" id="d3"></div>
+    <div class="dot" id="d4"></div><div class="dot" id="d5"></div>
+  </div>
+  <div class="pad">
+    <div class="pk" onclick="PK('1')"><div class="n">1</div></div>
+    <div class="pk" onclick="PK('2')"><div class="n">2</div><div class="a">ABC</div></div>
+    <div class="pk" onclick="PK('3')"><div class="n">3</div><div class="a">DEF</div></div>
+    <div class="pk" onclick="PK('4')"><div class="n">4</div><div class="a">GHI</div></div>
+    <div class="pk" onclick="PK('5')"><div class="n">5</div><div class="a">JKL</div></div>
+    <div class="pk" onclick="PK('6')"><div class="n">6</div><div class="a">MNO</div></div>
+    <div class="pk" onclick="PK('7')"><div class="n">7</div><div class="a">PQRS</div></div>
+    <div class="pk" onclick="PK('8')"><div class="n">8</div><div class="a">TUV</div></div>
+    <div class="pk" onclick="PK('9')"><div class="n">9</div><div class="a">WXYZ</div></div>
+    <div class="pk emp"></div>
+    <div class="pk" onclick="PK('0')"><div class="n">0</div></div>
+    <div class="pk" onclick="PD()"><div class="n" style="font-size:17px">⌫</div></div>
+  </div>
+  <div class="pin-e" id="pinErr"></div>
+  <div class="pin-bk" onclick="G('login')">← ចូលដោយពាក្យសម្ងាត់</div>
+</div>
+
+<!-- HOME -->
+<div class="sc" id="home">
+  <div class="hdr">
+    <div class="htop">
+      <div>
+        <div class="hg-s" id="hGreet">ស្វាគមន៍</div>
+        <div class="hg-n" id="hName">—</div>
+      </div>
+      <button class="hav" id="hAv" onclick="G('acct')">
+        <img id="hAvImg" src="" style="display:none">
+        <span id="hAvTxt">--</span>
+      </button>
+    </div>
+    <div class="bcard">
+      <div class="bc1"></div><div class="bc2"></div>
+      <div class="ctop2">
+        <div class="clog">DPT BANK</div>
+        <div class="chip2"></div>
+      </div>
+      <div class="cbl-row">
+        <div class="cbl-lbl">ចំនួនទឹកប្រាក់</div>
+        <button class="eye-b" id="balBtn" onclick="toggleBal()">👁</button>
+      </div>
+      <div class="cbv"><span class="cb-cur">$</span><span id="hBal">0.00</span></div>
+      <div class="cb-khr" id="hBalKHR"></div>
+      <div class="cft">
+        <div>
+          <div class="cnum">•••• •••• •••• <span id="hCardLast">0000</span></div>
+          <div style="height:4px"></div>
+          <div class="chold" id="hCN">—</div>
+        </div>
+        <div><div class="cex-l">EXPIRES</div><div class="cex">12/28</div></div>
+      </div>
+    </div>
+  </div>
+  <div class="sr">
+    <button class="srb out" onclick="openOv('ov_send')">↑ &nbsp;ចេញ</button>
+    <button class="srb in"  onclick="openOv('ov_recv')">↓ &nbsp;ចូល</button>
+  </div>
+  <div class="qwrap">
+    <div class="qrow">
+      <div class="qb" onclick="openOv('ov_send')"><div class="qi" style="background:#FFF0E0">💸</div><div class="ql">ផ្ទេរ</div></div>
+      <div class="qb" onclick="openOv('ov_recv')"><div class="qi" style="background:#E0FFF5">💰</div><div class="ql">ទទួល</div></div>
+      <div class="qb" onclick="G('scan')"><div class="qi" style="background:#EEF2FF">📷</div><div class="ql">ស្កែន</div></div>
+      <div class="qb" onclick="toast('ទូទាត់...')"><div class="qi" style="background:#FFF0F5">💳</div><div class="ql">ទូទាត់</div></div>
+    </div>
+  </div>
+  <div class="hsec"><div class="hsec-t">ប្រវត្តិ</div></div>
+  <div class="txwrap" id="txList"></div>
+  <div class="bnav">
+    <div class="nt on" onclick="navClick(this,null)"><div class="ni">🏠</div><div class="nl">ដើម</div><div class="ndot"></div></div>
+    <div class="nt" onclick="navClick(this,'scan')"><div class="ni">📷</div><div class="nl">ស្កែន</div><div class="ndot"></div></div>
+    <div class="nt" onclick="navClick(this,'acct')"><div class="ni">👤</div><div class="nl">គណនី</div><div class="ndot"></div></div>
+  </div>
+</div>
+
+<!-- ACCOUNT -->
+<div class="sc" id="acct">
+  <div class="atop">
+    <div class="a-av" id="aAv">
+      <img id="aAvImg" src="" style="display:none">
+      <span id="aAvTxt">--</span>
+    </div>
+    <div class="a-nm" id="aNm">—</div>
+    <div class="a-id" id="aId">DPT-ID: ----</div>
+    <div class="a-bal">💰 <span id="aBal">0.00</span></div>
+  </div>
+  <div class="mlist">
+    <!-- NEW ACCOUNT BUTTON -->
+    <button class="btn-new-acct" onclick="G('register')">
+      ➕ បង្កើតគណនីថ្មី
+    </button>
+
+    <div class="mr" onclick="openSh('rename')">
+      <div class="mri">✏️</div><div class="mrt"><div class="mrtt">ដូរឈ្មោះ</div><div class="mrtd">ប្ដូរឈ្មោះគណនី</div></div><div class="mra">›</div>
+    </div>
+    <div class="mr" onclick="openSh('chpass')">
+      <div class="mri">🔑</div><div class="mrt"><div class="mrtt">ដូរពាក្យសម្ងាត់</div><div class="mrtd">ប្ដូរ password ថ្មី</div></div><div class="mra">›</div>
+    </div>
+    <div class="mr" onclick="openSh('chphone')">
+      <div class="mri">📱</div><div class="mrt"><div class="mrtt">ដូរលេខទូរសព្ទ</div><div class="mrtd">ប្ដូរលេខ phone ថ្មី</div></div><div class="mra">›</div>
+    </div>
+    <div class="mr" onclick="openSh('chpin')">
+      <div class="mri">🔢</div><div class="mrt"><div class="mrtt">ដូរ PIN</div><div class="mrtd">ប្ដូរ PIN 6 ខ្ទង់ថ្មី</div></div><div class="mra">›</div>
+    </div>
+    <div class="mr dng" onclick="doLogout()">
+      <div class="mri">🚪</div><div class="mrt"><div class="mrtt">ចេញ</div><div class="mrtd">ចាកចេញពីគណនី</div></div><div class="mra" style="color:var(--red);opacity:.5">›</div>
+    </div>
+  </div>
+  <div style="padding:0 12px 20px"><button class="btn-back" onclick="G('home')">← ត្រឡប់ទៅដើម</button></div>
+</div>
+
+<!-- SCAN -->
+<div class="sc" id="scan">
+  <div class="stk"><button class="sbk" onclick="G('home')">←</button><div class="stit">ស្កែន QR Code</div></div>
+  <div class="sview">
+    <div class="qrf"><div class="qc tl"></div><div class="qc tr"></div><div class="qc bl"></div><div class="qc br"></div><div class="laser"></div></div>
+    <div class="shint">ដាក់ QR Code ក្នុងស៊ុម ដើម្បីស្កែន</div>
+  </div>
+  <div class="sacts">
+    <div class="sact" onclick="toast('បើករូបភាព...')">🖼️<span>រូបភាព</span></div>
+    <div class="sact" onclick="toast('ទំនាក់ទំនង...')">📞<span>ទំនាក់ទំនង</span></div>
+  </div>
+</div>
+
+<!-- SEND -->
+<div class="ov" id="ov_send" onclick="closeOvOut(event,'ov_send')">
+  <div class="sh">
+    <div class="sh-hd"></div>
+    <div class="sh-ti">💸 ផ្ទេរប្រាក់ចេញ</div>
+    <div style="font-size:11px;color:var(--g4);margin-bottom:7px;">ទៅកាន់</div>
+    <input class="si" id="sTo" type="tel" placeholder="0xx xxx xxx">
+    <input class="si-amt" id="sAmt" type="number" placeholder="0.00" step="0.01" min="0.01">
+    <div class="smsg e" id="sErr"></div>
+    <button class="bs gold" onclick="doSend()">✅ ផ្ទេរ</button>
+    <button class="bs gray" onclick="closeOv('ov_send')">បោះបង់</button>
+  </div>
+</div>
+
+<!-- RECEIVE -->
+<div class="ov" id="ov_recv" onclick="closeOvOut(event,'ov_recv')">
+  <div class="sh">
+    <div class="sh-hd"></div>
+    <div class="sh-ti">💰 ទទួលប្រាក់ចូល</div>
+    <div style="font-size:11px;color:var(--g4);margin-bottom:7px;">ពីអ្នក</div>
+    <input class="si" id="rFrom" type="tel" placeholder="0xx xxx xxx">
+    <input class="si-amt" id="rAmt" type="number" placeholder="0.00" step="0.01" min="0.01">
+    <div class="smsg e" id="rErr"></div>
+    <button class="bs gold" onclick="doRecv()">✅ ទទួល</button>
+    <button class="bs gray" onclick="closeOv('ov_recv')">បោះបង់</button>
+  </div>
+</div>
+
+<!-- RECEIPT -->
+<div class="ov rec" id="ov_rec" onclick="closeOvOut(event,'ov_rec')">
+  <div class="sh">
+    <div class="sh-hd"></div>
+    <div class="rec-top">
+      <div class="rec-ico" id="recIco">✅</div>
+      <div class="rec-title" id="recTitle">ប្រតិបត្តិការជោគជ័យ</div>
+      <div class="rec-sub" id="recSub">ប្រាក់ត្រូវបានផ្ទេររួចរាល់</div>
+      <div class="rec-amt" id="recAmt">$0.00</div>
+    </div>
+    <div class="rec-rows" id="recRows"></div>
+    <div class="rec-dash">- - - - - - - - - - - - -</div>
+    <div class="rec-logo">ដំណើរការដោយ <span>DPT BANK</span></div>
+    <button class="bs gold" style="margin-top:14px;" onclick="closeOv('ov_rec')">✔ បិទ</button>
+  </div>
+</div>
+
+<!-- RENAME -->
+<div class="ov" id="ov_rename" onclick="closeOvOut(event,'ov_rename')">
+  <div class="sh"><div class="sh-hd"></div><div class="sh-ti">✏️ ដូរឈ្មោះ</div>
+    <input class="si" id="sNm" type="text" placeholder="ឈ្មោះថ្មី...">
+    <button class="bs gold" onclick="saveF('name')">💾 រក្សាទុក</button>
+    <button class="bs gray" onclick="closeOv('ov_rename')">បោះបង់</button>
+  </div>
+</div>
+
+<!-- CHANGE PASS -->
+<div class="ov" id="ov_chpass" onclick="closeOvOut(event,'ov_chpass')">
+  <div class="sh"><div class="sh-hd"></div><div class="sh-ti">🔑 ដូរពាក្យសម្ងាត់</div>
+    <input class="si" id="sOP" type="password" placeholder="ពាក្យសម្ងាត់បច្ចុប្បន្ន">
+    <input class="si" id="sNP" type="password" placeholder="ពាក្យសម្ងាត់ថ្មី">
+    <input class="si" id="sNP2" type="password" placeholder="បញ្ជាក់ថ្មីម្ដងទៀត">
+    <div class="smsg e" id="cpErr"></div>
+    <button class="bs gold" onclick="saveF('pass')">💾 រក្សាទុក</button>
+    <button class="bs gray" onclick="closeOv('ov_chpass')">បោះបង់</button>
+  </div>
+</div>
+
+<!-- CHANGE PHONE -->
+<div class="ov" id="ov_chphone" onclick="closeOvOut(event,'ov_chphone')">
+  <div class="sh"><div class="sh-hd"></div><div class="sh-ti">📱 ដូរលេខទូរសព្ទ</div>
+    <input class="si" id="sPh" type="tel" placeholder="លេខទូរសព្ទថ្មី">
+    <button class="bs gold" onclick="saveF('phone')">💾 រក្សាទុក</button>
+    <button class="bs gray" onclick="closeOv('ov_chphone')">បោះបង់</button>
+  </div>
+</div>
+
+<!-- CHANGE PIN -->
+<div class="ov" id="ov_chpin" onclick="closeOvOut(event,'ov_chpin')">
+  <div class="sh"><div class="sh-hd"></div><div class="sh-ti">🔢 ដូរ PIN</div>
+    <input class="si" id="sOPin" type="password" placeholder="PIN បច្ចុប្បន្ន" maxlength="6" inputmode="numeric">
+    <input class="si" id="sNPin" type="password" placeholder="PIN ថ្មី (6 ខ្ទង់)" maxlength="6" inputmode="numeric">
+    <div class="smsg e" id="ppErr"></div>
+    <button class="bs gold" onclick="saveF('pin')">💾 រក្សាទុក</button>
+    <button class="bs gray" onclick="closeOv('ov_chpin')">បោះបង់</button>
+  </div>
+</div>
+
+</div>
+<script>
+// ── HELPERS ──────────────────────────────────────────
+const $ = id => document.getElementById(id);
+const DB = () => JSON.parse(localStorage.getItem('dpt_u')||'[]');
+const saveDB = a => localStorage.setItem('dpt_u', JSON.stringify(a));
+const saveUser = u => { let a=DB(); const i=a.findIndex(x=>x.phone===u.phone); if(i>=0)a[i]=u; saveDB(a); };
+const initials = nm => nm.split(' ').filter(Boolean).slice(-2).map(n=>n[0]).join('').toUpperCase().slice(0,2);
+const fmtN = v => Number(v).toLocaleString('en',{minimumFractionDigits:2,maximumFractionDigits:2});
+const fmtKHR = v => Number(v).toLocaleString('en');
+const nowStr = () => { const d=new Date(); return d.toLocaleDateString('km-KH',{day:'2-digit',month:'short',year:'numeric'})+' '+d.toLocaleTimeString('km-KH',{hour:'2-digit',minute:'2-digit'}); };
+const txRef = () => 'TXN'+Date.now().toString().slice(-9);
+
+let me = null, balVis = true, pending = null, pinStr = '', selDocType = 'id';
+
+// ── SCREEN NAV ────────────────────────────────────────
+function G(id){
+  document.querySelectorAll('.sc').forEach(s=>{s.classList.remove('on');s.style.transform='translateX(-14px)';});
+  const t=$(id);
+  requestAnimationFrame(()=>{t.style.transform='';t.classList.add('on');t.scrollTop=0;});
+}
+
+// ── TOAST ─────────────────────────────────────────────
+let _tt;
+function toast(m,d=2400){
+  const el=$('toast');el.textContent=m;el.classList.add('show');
+  clearTimeout(_tt);_tt=setTimeout(()=>el.classList.remove('show'),d);
+}
+
+// ── EYE ───────────────────────────────────────────────
+function eye(id,b){
+  const el=$(id),shown=el.type==='text';
+  el.type=shown?'password':'text';
+  b.textContent=shown?'👁':'🙈';
+}
+
+// ── BALANCE TOGGLE ────────────────────────────────────
+function toggleBal(){
+  balVis=!balVis;
+  if(me){
+    $('hBal').textContent=balVis?fmtN(me.balance||0):'••••••';
+    const k=$('hBalKHR');
+    if(k)k.textContent=balVis?(me.balanceKHR?fmtKHR(me.balanceKHR)+' ៛':''):'•••••••••••• ៛';
+  }
+  $('balBtn').textContent=balVis?'👁':'🙈';
+}
+
+// ── DOCUMENT TYPE SELECT ──────────────────────────────
+function selDoc(type){
+  selDocType=type;
+  ['id','student','license'].forEach(t=>{
+    $('dt_'+t).classList.toggle('sel',t===type);
+  });
+}
+
+// ── DOC PREVIEW ───────────────────────────────────────
+function previewDoc(input){
+  if(!input.files||!input.files[0])return;
+  const r=new FileReader();
+  r.onload=e=>{
+    $('docPreview').src=e.target.result;
+    $('docPreview').classList.add('show');
+    $('docUploadBtn').classList.add('has-file');
+    $('docUploadBtn').querySelector('.doc-upload-txt').textContent='✅ រូបភាពត្រូវបានជ្រើសរើស';
+  };
+  r.readAsDataURL(input.files[0]);
+}
+
+// ── PROFILE PREVIEW ───────────────────────────────────
+let profileDataURL = '';
+function previewProfile(input){
+  if(!input.files||!input.files[0])return;
+  const r=new FileReader();
+  r.onload=e=>{
+    profileDataURL=e.target.result;
+    $('profilePreview').src=profileDataURL;
+    $('profilePreview').classList.add('show');
+    $('profileUploadBtn').classList.add('has-file');
+    $('profileUploadBtn').querySelector('.doc-upload-txt').textContent='✅ រូបភាពត្រូវបានជ្រើសរើស';
+  };
+  r.readAsDataURL(input.files[0]);
+}
+
+// ── REGISTER ──────────────────────────────────────────
+function doRegister(){
+  const n=$('rn').value.trim(), p=$('rp').value.trim(),
+        w=$('rw').value, e=$('re').value.trim().toLowerCase(),
+        pin=$('rpin').value.trim();
+  const err=$('re_err'),ok=$('re_ok');
+  err.classList.remove('show');ok.classList.remove('show');
+
+  if(!n||!p||!w||!e||!pin){err.textContent='⚠️ សូមបំពេញព័ត៌មានទាំងអស់!';err.classList.add('show');return;}
+  if(pin.length!==6||!/^\d+$/.test(pin)){err.textContent='⚠️ PIN ត្រូវតែជាលេខ 6 ខ្ទង់!';err.classList.add('show');return;}
+
+  let users=DB();
+  if(users.find(u=>u.phone===p)){err.textContent='❌ លេខទូរសព្ទនេះបានចុះឈ្មោះហើយ!';err.classList.add('show');return;}
+
+  const u={name:n,phone:p,pass:w,email:e,pin,
+    balance:0,balanceKHR:0,txs:[],
+    photo:profileDataURL||'',docType:selDocType
+  };
+  users.push(u);saveDB(users);
+  ok.classList.add('show');
+
+  // clear form
+  ['rn','rp','rw','re','rpin'].forEach(id=>$(id).value='');
+  profileDataURL='';
+  $('profilePreview').classList.remove('show');
+  $('profileUploadBtn').classList.remove('has-file');
+  $('docPreview').classList.remove('show');
+  $('docUploadBtn').classList.remove('has-file');
+  selDoc('id');
+
+  setTimeout(()=>{
+    ok.classList.remove('show');
+    // Pre-fill login
+    $('lp').value=p;$('lw').value=w;
+    G('login');
+    toast('✅ ចុះឈ្មោះជោគជ័យ! ចូលគណនីឥឡូវ');
+  },1400);
+}
+
+// ── LOGIN → PIN ───────────────────────────────────────
+function doLogin(){
+  const p=$('lp').value.trim(), w=$('lw').value;
+  const err=$('le_err');err.classList.remove('show');
+  const u=DB().find(u=>u.phone===p&&u.pass===w);
+  if(!u){err.classList.add('show');return;}
+  goPIN(u);
+}
+
+function goPIN(u){
+  pending=u;pinStr='';updateDots();
+  $('pinErr').textContent='';
+  $('pinHi').textContent='សួស្ដី '+u.name+'!';
+  if(u.photo){
+    $('pinAv').innerHTML='<img src="'+u.photo+'" style="width:100%;height:100%;object-fit:cover;border-radius:50%;">';
+  } else {
+    $('pinAv').innerHTML='<span>'+initials(u.name)+'</span>';
+  }
+  G('pin');
+}
+
+// ── DEMO LOGIN ────────────────────────────────────────
+function loginDemo(){
+  const u=DB().find(u=>u.phone==='123456789');
+  if(u) goPIN(u);
+}
+
+// ── PIN PAD ───────────────────────────────────────────
+function PK(d){if(pinStr.length>=6)return;pinStr+=d;updateDots();if(pinStr.length===6)setTimeout(checkPin,180);}
+function PD(){pinStr=pinStr.slice(0,-1);updateDots();}
+function updateDots(){for(let i=0;i<6;i++)$('d'+i).classList.toggle('f',i<pinStr.length);}
+function checkPin(){
+  if(pinStr===pending.pin){
+    me=pending;pinStr='';updateDots();fillUI(me);G('home');
+    toast('✅ ចូលបានជោគជ័យ! ស្វាគមន៍ '+me.name);
+  } else {
+    $('pinErr').textContent='❌ PIN មិនត្រឹមត្រូវ!';
+    pinStr='';updateDots();
+    const d=$('pinDots');d.classList.add('shake');setTimeout(()=>d.classList.remove('shake'),350);
+  }
+}
+
+// ── FILL UI ───────────────────────────────────────────
+function fillUI(u){
+  balVis=true;
+  $('hGreet').textContent='សួស្ដី 👋';
+  $('hName').textContent=u.name;
+  // Avatar
+  if(u.photo){
+    $('hAvImg').src=u.photo;$('hAvImg').style.display='';$('hAvTxt').style.display='none';
+  } else {
+    $('hAvImg').style.display='none';$('hAvTxt').style.display='';$('hAvTxt').textContent=initials(u.name);
+  }
+  $('hBal').textContent=fmtN(u.balance||0);
+  $('hCN').textContent=u.name.toUpperCase();
+  $('hCardLast').textContent=(u.phone||'0000').slice(-4);
+  $('balBtn').textContent='👁';
+  $('hBalKHR').textContent=u.balanceKHR?fmtKHR(u.balanceKHR)+' ៛':'';
+  // Account screen
+  if(u.photo){
+    $('aAvImg').src=u.photo;$('aAvImg').style.display='';$('aAvTxt').style.display='none';
+  } else {
+    $('aAvImg').style.display='none';$('aAvTxt').style.display='';$('aAvTxt').textContent=initials(u.name);
+  }
+  $('aNm').textContent=u.name;
+  $('aId').textContent='DPT-ID: '+(u.phone||'').slice(-10).padStart(10,'0');
+  $('aBal').textContent='$'+fmtN(u.balance||0)+(u.balanceKHR?' | ៛'+fmtKHR(u.balanceKHR):'');
+  renderTx(u.txs||[]);
+}
+
+function renderTx(txs){
+  if(!txs.length){
+    $('txList').innerHTML='<div class="tx-empty">📭 មិនទាន់មានប្រតិបត្តិការ<br><span style="font-size:11px;opacity:.5">ផ្ទេរ ឬ ទទួលប្រាក់ ដើម្បីឃើញ</span></div>';
+    return;
+  }
+  $('txList').innerHTML=[...txs].reverse().slice(0,20).map(t=>`
+    <div class="tx" onclick='showRec(${JSON.stringify(t).replace(/'/g,"&#39;")})'>
+      <div class="txi" style="background:${t.bg}">${t.ico}</div>
+      <div class="txin"><div class="txn">${t.name}</div><div class="txd">${t.date}</div></div>
+      <div class="txa ${t.amt>=0?'cr':'dr'}">${t.amt>=0?'+':'-'}$${Math.abs(t.amt).toFixed(2)}</div>
+    </div>`).join('');
+}
+
+// ── RECEIPT ───────────────────────────────────────────
+function showRec(t){
+  const isIn=t.amt>=0;
+  $('recIco').textContent=isIn?'✅':'📤';
+  $('recTitle').textContent=isIn?'ទទួលប្រាក់ជោគជ័យ':'ផ្ទេរប្រាក់ជោគជ័យ';
+  $('recSub').textContent=t.name;
+  $('recAmt').className='rec-amt '+(isIn?'cr':'dr');
+  $('recAmt').textContent=(isIn?'+':'-')+'$'+Math.abs(t.amt).toFixed(2);
+  $('recRows').innerHTML=`
+    <div class="rec-row"><div class="rec-lbl">ប្រភេទ</div><div class="rec-val">${isIn?'ទទួល':'ផ្ទេរ'}</div></div>
+    <div class="rec-row"><div class="rec-lbl">${isIn?'ពី':'ទៅ'}</div><div class="rec-val">${t.peer||'—'}</div></div>
+    <div class="rec-row"><div class="rec-lbl">ចំនួន</div><div class="rec-val">${isIn?'+':'-'}$${Math.abs(t.amt).toFixed(2)}</div></div>
+    <div class="rec-row"><div class="rec-lbl">ថ្ងៃ&ម៉ោង</div><div class="rec-val">${t.date}</div></div>
+    <div class="rec-row"><div class="rec-lbl">លេខវិក្ក</div><div class="rec-val" style="font-size:11px;font-family:monospace">${t.ref||'—'}</div></div>`;
+  openOv('ov_rec');
+}
+
+// ── SEND / RECEIVE ────────────────────────────────────
+function openOv(id){
+  $('sTo')&&($('sTo').value='');$('sAmt')&&($('sAmt').value='');
+  $('rFrom')&&($('rFrom').value='');$('rAmt')&&($('rAmt').value='');
+  $('sErr')&&$('sErr').classList.remove('show');
+  $('rErr')&&$('rErr').classList.remove('show');
+  $(id).classList.add('on');
+}
+function closeOv(id){$(id).classList.remove('on');}
+function closeOvOut(e,id){if(e.target===$(id))closeOv(id);}
+
+function doSend(){
+  const to=$('sTo').value.trim(),amt=parseFloat($('sAmt').value),err=$('sErr');
+  err.classList.remove('show');
+  if(!to){err.textContent='⚠️ សូមដាក់លេខទូរសព្ទ!';err.classList.add('show');return;}
+  if(!amt||amt<=0){err.textContent='⚠️ សូមដាក់ចំនួន!';err.classList.add('show');return;}
+  // Demo account: can only transfer to itself
+  if(isDemo()&&to!==me.phone){
+    err.textContent='🔒 Demo Account — អាចផ្ទេរបានតែក្នុង Demo (123456789)';
+    err.classList.add('show');return;
+  }
+  if(amt>me.balance){err.textContent='❌ ទឹកប្រាក់មិនគ្រប់!';err.classList.add('show');return;}
+  me.balance=+(me.balance-amt).toFixed(2);
+  const tx={ico:'💸',bg:'#FFEBEE',name:'ផ្ទេរ → '+to,peer:to,date:nowStr(),amt:-amt,ref:txRef()};
+  if(!me.txs)me.txs=[];me.txs.push(tx);
+  saveUser(me);fillUI(me);closeOv('ov_send');showRec(tx);
+}
+
+function doRecv(){
+  const from=$('rFrom').value.trim(),amt=parseFloat($('rAmt').value),err=$('rErr');
+  err.classList.remove('show');
+  if(!from){err.textContent='⚠️ សូមដាក់ឈ្មោះ/លេខ!';err.classList.add('show');return;}
+  if(!amt||amt<=0){err.textContent='⚠️ សូមដាក់ចំនួន!';err.classList.add('show');return;}
+  me.balance=+(me.balance+amt).toFixed(2);
+  const tx={ico:'💰',bg:'#E0FFF5',name:'ទទួល ← '+from,peer:from,date:nowStr(),amt:amt,ref:txRef()};
+  if(!me.txs)me.txs=[];me.txs.push(tx);
+  saveUser(me);fillUI(me);closeOv('ov_recv');showRec(tx);
+}
+
+// ── SETTINGS ──────────────────────────────────────────
+function openSh(t){
+  if(t==='rename')$('sNm').value=me.name;
+  if(t==='chphone')$('sPh').value=me.phone;
+  ['sOP','sNP','sNP2','sOPin','sNPin'].forEach(id=>{const el=$(id);if(el)el.value='';});
+  ['cpErr','ppErr'].forEach(id=>{const el=$(id);if(el)el.classList.remove('show');});
+  openOv('ov_'+t);
+}
+
+const DEMO_PHONE='123456789';
+function isDemo(){return me&&me.phone===DEMO_PHONE;}
+
+function saveF(f){
+  if(!me)return;
+  // Demo account: block all changes
+  if(isDemo()){
+    toast('🔒 Demo Account — មិនអាចប្ដូរព័ត៌មានបាន!');
+    ['ov_rename','ov_chphone','ov_chpass','ov_chpin'].forEach(id=>closeOv(id));
+    return;
+  }
+  if(f==='name'){const v=$('sNm').value.trim();if(!v)return;me.name=v;saveUser(me);fillUI(me);closeOv('ov_rename');toast('✅ ឈ្មោះប្ដូររួច!');}
+  if(f==='phone'){
+    // OTP verify before changing phone
+    pendingPhoneChange=$('sPh').value.trim();
+    if(!pendingPhoneChange){return;}
+    sendOTP('phone');
+    return;
+  }
+  if(f==='pass'){
+    const o=$('sOP').value,n1=$('sNP').value,n2=$('sNP2').value,err=$('cpErr');
+    err.classList.remove('show');
+    if(o!==me.pass){err.textContent='❌ ពាក្យសម្ងាត់ខុស!';err.classList.add('show');return;}
+    if(!n1||n1!==n2){err.textContent='❌ ពាក្យសម្ងាត់ថ្មីមិនដូច!';err.classList.add('show');return;}
+    // OTP verify before changing password
+    pendingPassChange=n1;
+    sendOTP('pass');
+    return;
+  }
+  if(f==='pin'){
+    const o=$('sOPin').value,n=$('sNPin').value,err=$('ppErr');
+    err.classList.remove('show');
+    if(o!==me.pin){err.textContent='❌ PIN ខុស!';err.classList.add('show');return;}
+    if(n.length!==6||!/^\d+$/.test(n)){err.textContent='⚠️ PIN ត្រូវ 6 ខ្ទង់!';err.classList.add('show');return;}
+    me.pin=n;saveUser(me);closeOv('ov_chpin');toast('✅ PIN ប្ដូររួច!');
+  }
+}
+
+
+// ── OTP SYSTEM ────────────────────────────────────────
+let currentOTP = '', otpTarget = '', pendingPhoneChange = '', pendingPassChange = '', resendInterval;
+
+function generateOTP(){
+  return Math.floor(100000 + Math.random()*900000).toString();
+}
+
+function sendOTP(target){
+  otpTarget = target;
+  currentOTP = generateOTP();
+  const phone = me ? me.phone : '';
+  
+  // Close current sheets
+  ['ov_chphone','ov_chpass'].forEach(id => closeOv(id));
+  
+  // Show OTP modal
+  $('otpSentTo').textContent = phone + ' (DPT Bank)';
+  // Show OTP as "SMS notification" in hint
+  $('otpCodeHint').innerHTML = '📨 លេខ OTP របស់អ្នក: <strong style="font-size:16px;letter-spacing:3px;color:#00C896">' + currentOTP + '</strong>';
+  $('otpInput').value = '';
+  $('otpErr').classList.remove('show');
+  openOv('ov_otp');
+  startResendTimer();
+}
+
+function startResendTimer(){
+  clearInterval(resendInterval);
+  let secs = 60;
+  $('resendTimer').textContent = '(' + secs + ' វិ)';
+  resendInterval = setInterval(()=>{
+    secs--;
+    if(secs <= 0){
+      clearInterval(resendInterval);
+      $('resendTimer').textContent = '';
+    } else {
+      $('resendTimer').textContent = '(' + secs + ' វិ)';
+    }
+  }, 1000);
+}
+
+function resendOTP(){
+  currentOTP = generateOTP();
+  $('otpCodeHint').innerHTML = '📨 OTP ថ្មី: <strong style="font-size:16px;letter-spacing:3px;color:#00C896">' + currentOTP + '</strong>';
+  $('otpInput').value = '';
+  $('otpErr').classList.remove('show');
+  toast('📲 ផ្ញើ OTP ម្ដងទៀត!');
+  startResendTimer();
+}
+
+function verifyOTP(){
+  const entered = $('otpInput').value.trim();
+  const err = $('otpErr');
+  err.classList.remove('show');
+  if(entered.length !== 6){ err.textContent = '⚠️ OTP ត្រូវ 6 ខ្ទង់!'; err.classList.add('show'); return; }
+  if(entered !== currentOTP){ err.textContent = '❌ OTP មិនត្រឹមត្រូវ!'; err.classList.add('show'); return; }
+  
+  // OTP correct — apply the pending change
+  clearInterval(resendInterval);
+  closeOv('ov_otp');
+  if(otpTarget === 'phone'){
+    me.phone = pendingPhoneChange;
+    saveUser(me);fillUI(me);
+    toast('✅ លេខទូរសព្ទប្ដូររួច!');
+  }
+  if(otpTarget === 'pass'){
+    me.pass = pendingPassChange;
+    saveUser(me);
+    toast('✅ ពាក្យសម្ងាត់ប្ដូររួច!');
+  }
+  currentOTP = ''; otpTarget = '';
+}
+
+// ── LOGOUT ────────────────────────────────────────────
+function doLogout(){
+  me=null;pending=null;pinStr='';
+  $('lp').value='123456789';$('lw').value='Cambodia';
+  $('le_err').classList.remove('show');
+  // Auto re-login demo
+  const demo = DB().find(u=>u.phone==='123456789');
+  if(demo){ me=demo; fillUI(me); G('home'); toast('👋 ចាកចេញ — ត្រឡប់ Demo'); }
+  else G('login');
+}
+
+// ── NAV ───────────────────────────────────────────────
+function navClick(el,sc){
+  document.querySelectorAll('.nt').forEach(t=>t.classList.remove('on'));
+  el.classList.add('on');if(sc)G(sc);
+}
+
+// ── INIT — seed preset ────────────────────────────────
+(function seed(){
+  let users=DB();
+  const preset={
+    name:'វុត្ថា ស្ថាបនា',phone:'123456789',pass:'Cambodia',
+    email:'vutha@gmail.com',pin:'010203',
+    balance:92982828282.00,balanceKHR:91929282829298282,
+    photo:'',txs:[]
+  };
+  if(!users.find(u=>u.phone===preset.phone)){users.push(preset);saveDB(users);}
+})();
+
+// Splash → Auto-login Demo ភ្លាម (skip everything)
+setTimeout(()=>{
+  const demo = DB().find(u=>u.phone==='123456789');
+  if(demo){ me=demo; fillUI(me); G('home'); }
+  else G('login');
+},1800);
+</script>
+</body>
+</html>
